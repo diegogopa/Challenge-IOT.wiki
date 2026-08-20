@@ -14,43 +14,45 @@
 ### Profesor
 
 Andres Felipe Beltran
+---
+
+# Resumen
+
+El presente proyecto desarrolla un prototipo funcional de Internet de
+las Cosas (IoT) orientado al monitoreo local de condiciones asociadas
+con la disponibilidad y escasez de agua en puntos críticos de
+almacenamiento de la región de Sabana Centro, Cundinamarca.
+
+El sistema utiliza un microcontrolador ESP32 como unidad central de
+procesamiento y diferentes sensores ambientales e hidráulicos para
+obtener información en tiempo real.
+
+Las variables adquiridas son procesadas localmente y combinadas
+mediante una estrategia de fusión de señales que permite clasificar las
+condiciones observadas en diferentes niveles de riesgo.
+
+La solución incorpora mecanismos de notificación in situ mediante una
+pantalla LCD, indicadores LED y una alarma sonora, permitiendo alertar
+a las personas presentes en el punto de monitoreo sin depender de
+Internet o de una infraestructura de comunicación convencional.
 
 ---
 
-## Descripción del proyecto
-
-El presente proyecto desarrolla un prototipo IoT de bajo costo para el
-monitoreo de la disponibilidad de agua y de variables ambientales
-relacionadas con condiciones de riesgo de escasez hídrica en la región
-de Sabana Centro, Cundinamarca.
-
-El sistema utiliza un ESP32 como unidad principal de procesamiento y
-combina diferentes sensores para obtener información sobre el nivel del
-agua, temperatura, humedad y radiación ultravioleta.
-
-Las mediciones son procesadas localmente mediante una lógica de fusión
-de señales que permite clasificar las condiciones en tres niveles:
-NORMAL, ADVERTENCIA y CRÍTICO.
-
-La notificación se realiza directamente en el lugar mediante una
-pantalla LCD, LEDs indicadores y un buzzer, sin depender de Internet
-ni de redes de comunicación.
-
----
-
-## Contenido
+# Navegación
 
 1. [Información del proyecto](01.-Información-del-proyecto)
-2. [Contexto y objetivos](02.-Contexto-y-objetivos)
-3. [Requisitos y componentes](03.-Requisitos-y-componentes)
-4. [Arquitectura del sistema](04.-Arquitectura-del-sistema)
-5. [Diseño de hardware](05.-Diseño-de-hardware)
-6. [Diseño de software](06.-Diseño-de-software)
-7. [Implementación](07.-Implementación)
-8. [Pruebas y validación](08.-Pruebas-y-validación)
-9. [Resultados y análisis](09.-Resultados-y-análisis)
-10. [Conclusiones y trabajo futuro](10.-Conclusiones-y-trabajo-futuro)
-11. [Uso de Inteligencia Artificial](11.-Uso-de-Inteligencia-Artificial)
-12. [Anexos](12.-Anexos)
-
-
+2. [Contexto, problema y objetivos](02.-Contexto-problema-y-objetivos)
+3. [Requisitos y restricciones](03.-Requisitos-y-restricciones)
+4. [Componentes y selección tecnológica](04.-Componentes-y-seleccion-tecnologica)
+5. [Arquitectura del sistema](05.-Arquitectura-del-sistema)
+6. [Diseño de hardware](06.-Diseno-de-hardware)
+7. [Diseño de software](07.-Diseno-de-software)
+8. [Lógica de fusión](08.-Logica-de-fusion)
+9. [Implementación](09.-Implementacion)
+10. [Configuración experimental](10.-Configuracion-experimental)
+11. [Pruebas y resultados](11.-Pruebas-y-resultados)
+12. [Autoevaluación](12.-Autoevaluacion)
+13. [Modelo de negocio](13.-Modelo-de-negocio)
+14. [Conclusiones y trabajo futuro](14.-Conclusiones-y-trabajo-futuro)
+15. [Uso de Inteligencia Artificial](15.-Uso-de-Inteligencia-Artificial)
+16. [Anexos](16.-Anexos)
