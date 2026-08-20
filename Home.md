@@ -1,43 +1,56 @@
 # Sistema IoT para el monitoreo de disponibilidad y escasez de agua
 
-## Documentación del proyecto
+## Internet de las Cosas – 2026-2
 
-Bienvenido a la documentación del proyecto desarrollado para la
-asignatura **Internet de las Cosas – 2026-2** de la Universidad de La Sabana.
+**Universidad de La Sabana**  
+**Facultad de Ingeniería**
 
-El proyecto consiste en desarrollar un prototipo IoT de bajo costo
-para monitorear el nivel de agua y diferentes variables ambientales,
-generando alertas locales ante condiciones de riesgo de escasez hídrica.
-
----
-
-## Contenido de la Wiki
-
-1. [Información del proyecto](01-Informacion-del-proyecto)
-2. [Contexto y objetivos](02-Contexto-y-objetivos)
-3. [Requisitos y componentes](03-Requisitos-y-componentes)
-4. [Arquitectura del sistema](04-Arquitectura-del-sistema)
-5. [Diseño de hardware](05-Diseno-de-hardware)
-6. [Diseño de software](06-Diseno-de-software)
-7. [Implementación](07-Implementacion)
-8. [Pruebas y validación](08-Pruebas-y-validacion)
-9. [Resultados y análisis](09-Resultados-y-analisis)
-10. [Conclusiones y trabajo futuro](10-Conclusiones-y-trabajo-futuro)
-11. [Uso de Inteligencia Artificial](11-Uso-de-Inteligencia-Artificial)
-12. [Anexos](12-Anexos)
-
----
-
-## Integrantes
+### Integrantes
 
 - **Victor Andres Luna**
 - **Federico Valdez Munoz**
 - **Diego Alejandro Gómez**
 
-## Asignatura
+### Profesor
 
-**Internet de las Cosas – 2026-2**
+Andres Felipe Beltran
 
-## Universidad
+---
 
-**Universidad de La Sabana**
+## Descripción del proyecto
+
+El presente proyecto desarrolla un prototipo IoT de bajo costo para el
+monitoreo de la disponibilidad de agua y de variables ambientales
+relacionadas con condiciones de riesgo de escasez hídrica en la región
+de Sabana Centro, Cundinamarca.
+
+El sistema utiliza un ESP32 como unidad principal de procesamiento y
+combina diferentes sensores para obtener información sobre el nivel del
+agua, temperatura, humedad y radiación ultravioleta.
+
+Las mediciones son procesadas localmente mediante una lógica de fusión
+de señales que permite clasificar las condiciones en tres niveles:
+NORMAL, ADVERTENCIA y CRÍTICO.
+
+La notificación se realiza directamente en el lugar mediante una
+pantalla LCD, LEDs indicadores y un buzzer, sin depender de Internet
+ni de redes de comunicación.
+
+---
+
+## Contenido
+
+1. [Información del proyecto](01.-Información-del-proyecto)
+2. [Contexto y objetivos](02.-Contexto-y-objetivos)
+3. [Requisitos y componentes](03.-Requisitos-y-componentes)
+4. [Arquitectura del sistema](04.-Arquitectura-del-sistema)
+5. [Diseño de hardware](05.-Diseño-de-hardware)
+6. [Diseño de software](06.-Diseño-de-software)
+7. [Implementación](07.-Implementación)
+8. [Pruebas y validación](08.-Pruebas-y-validación)
+9. [Resultados y análisis](09.-Resultados-y-análisis)
+10. [Conclusiones y trabajo futuro](10.-Conclusiones-y-trabajo-futuro)
+11. [Uso de Inteligencia Artificial](11.-Uso-de-Inteligencia-Artificial)
+12. [Anexos](12.-Anexos)
+
+
