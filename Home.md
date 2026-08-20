@@ -30,9 +30,9 @@ generando alertas locales ante condiciones de riesgo de escasez hídrica.
 
 ## Integrantes
 
-- **[Victor Andres Luna]**
-- **[Federico Valdez Munoz]**
-- **[Diego Alejandro Gomez]**
+- **Victor Andres Luna**
+- **Federico Valdez Munoz**
+- **Diego Alejandro Gómez**
 
 ## Asignatura
 
