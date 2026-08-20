@@ -13,7 +13,8 @@
 
 ### Profesor
 
-Andres Felipe Beltran
+**Andres Felipe Beltran**
+
 ---
 
 # Resumen
@@ -24,17 +25,27 @@ con la disponibilidad y escasez de agua en puntos críticos de
 almacenamiento de la región de Sabana Centro, Cundinamarca.
 
 El sistema utiliza un microcontrolador ESP32 como unidad central de
-procesamiento y diferentes sensores ambientales e hidráulicos para
-obtener información en tiempo real.
+procesamiento y diferentes sensores para obtener información ambiental
+e hidráulica.
 
-Las variables adquiridas son procesadas localmente y combinadas
-mediante una estrategia de fusión de señales que permite clasificar las
-condiciones observadas en diferentes niveles de riesgo.
+La versión actual del prototipo utiliza un sensor DHT22 para medir
+temperatura y humedad relativa, y un sensor HC-SR04 para obtener la
+distancia respecto a la superficie del agua y estimar el nivel de
+almacenamiento.
+
+Las variables son procesadas localmente mediante una estrategia de
+fusión basada en puntuación. El resultado permite clasificar la
+situación en tres estados: NORMAL, PRECAUCIÓN y ALERTA.
 
 La solución incorpora mecanismos de notificación in situ mediante una
-pantalla LCD, indicadores LED y una alarma sonora, permitiendo alertar
-a las personas presentes en el punto de monitoreo sin depender de
-Internet o de una infraestructura de comunicación convencional.
+pantalla LCD, indicadores LED y una alarma sonora. De esta manera, el
+sistema puede generar una alerta local sin depender de Internet,
+Wi-Fi, Bluetooth u otra infraestructura de comunicación convencional.
+
+Durante la etapa de desarrollo se implementó adicionalmente un modo de
+simulación que permite representar un descenso progresivo del nivel de
+agua y evaluar el comportamiento del sistema ante diferentes
+condiciones ambientales.
 
 ---
 
