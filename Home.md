@@ -47,10 +47,10 @@ La solución busca demostrar cómo un sistema IoT de bajo costo puede integrar m
 
 # Navegación
 
-1. [Información del proyecto](https://claude.ai/chat/01.-Informacion-del-proyecto)(01.-Informacion-del-proyecto)
-2. [Contexto, problema y objetivos](https://claude.ai/chat/02.-Contexto-problema-y-objetivos)(02.-Contexto-problema-y-objetivos)
-3. [Requisitos y restricciones](https://claude.ai/chat/03.-Requisitos-y-restricciones)](03.-Requisitos-y-restricciones)
-4. [Componentes y selección tecnológica](https://claude.ai/chat/04.-Componentes-y-seleccion-tecnologica)](04.-Componentes-y-seleccion-tecnologica)
+1. [Información del proyecto]
+2. [Contexto, problema y objetivos]
+3. [Requisitos y restricciones]
+4. [Componentes y selección tecnológica]
 5. [Arquitectura del sistema](https://claude.ai/chat/05.-Arquitectura-del-sistema)](05.-Arquitectura-del-sistema)
 6. [Diseño de hardware](https://claude.ai/chat/06.-Diseno-de-hardware)](06.-Diseno-de-hardware)
 7. [Diseño de software](https://claude.ai/chat/07.-Diseno-de-software)](07.-Diseno-de-software)
