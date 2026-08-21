@@ -61,5 +61,4 @@ La solución busca demostrar cómo un sistema IoT de bajo costo puede integrar m
 12. [Autoevaluación](12.-Autoevaluacion)
 13. [Modelo de negocio](13.-Modelo-de-negocio)
 14. [Conclusiones y trabajo futuro](14.-Conclusiones-y-trabajo-futuro)
-15. [Uso de Inteligencia Artificial](15.-Uso-de-Inteligencia-Artificial)
-16. [Anexos](16.-Anexos)
+15. [Anexos](16.-Anexos)
