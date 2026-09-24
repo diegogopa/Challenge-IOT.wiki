@@ -175,6 +175,6 @@ cliente real dentro de la herramienta.
 
 ## Equipo
 
-- `Victor Ocampo` — Diseño
-- `Federico` — Diseño
+- `Victor Luna` — Diseño
+- `Federico Munos` — Diseño
 - `Diego Gomez` — Validación en Cisco Packet Tracer
