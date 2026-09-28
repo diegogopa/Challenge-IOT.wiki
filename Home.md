@@ -43,7 +43,6 @@ The Challenge #2 version improves the original prototype by adding median and EM
 - [Repositorio del código](https://github.com/diegogopa/Challenge-IOT)
 - [Wiki del proyecto](https://github.com/diegogopa/Challenge-IOT/wiki)
 - **Video demostrativo:** `[PEGAR ENLACE AL VIDEO]`
-- **Pitch / presentación:** `[PEGAR ENLACE SI APLICA]`
 
 ## Navegación
 
