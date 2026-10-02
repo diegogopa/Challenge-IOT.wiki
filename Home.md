@@ -23,8 +23,9 @@ El sistema utiliza un microcontrolador ESP32 DevKit V1 como unidad central de pr
 - **HC-SR04:** medición de distancia hasta la superficie del agua.
 - **DHT22:** medición de temperatura y humedad relativa.
 - **GUVA-S12SD:** medición de radiación ultravioleta mediante una señal analógica.
+- **BMP180:** medición de presión atmosférica, comunicándose mediante protocolo I2C compartiendo el mismo bus que la pantalla OLED.
 
-El nivel de agua se estima a partir de la distancia medida por el HC-SR04. La versión Challenge #2 incorpora filtrado por mediana y EMA, cálculo de tendencia y tasa de cambio, detección de fugas y detección de fallas del sensor. El sistema clasifica el estado en cinco estados: **OK, DESBORDE, FUGA, SEQUIA y ERROR_SENSOR**.
+El nivel de agua se estima a partir de la distancia medida por el HC-SR04. La versión Challenge #2 incorpora filtrado por mediana y EMA, cálculo de tendencia y tasa de cambio, detección de fugas y detección de fallas del sensor. El sistema clasifica las condiciones en cinco estados: **OK** (normal), **DESBORDE** (nivel ≥ 95 %), **FUGA** (caída de nivel más rápida de lo que explica la evaporación esperada), **SEQUÍA** (nivel bajo, con un umbral más estricto si la presión atmosférica muestra una tendencia a la baja) y **ERROR_SENSOR** (fallas de lectura persistentes en algún sensor).
 
 La operación crítica permanece local: la clasificación y las alertas mediante OLED y buzzer no dependen de Internet. Adicionalmente, el ESP32 puede conectarse mediante WiFi a una WLAN local para ofrecer un tablero web embebido con autenticación, restricción por subred, histórico de mediciones y control para silenciar la alarma.
 
