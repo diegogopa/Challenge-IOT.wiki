@@ -16,45 +16,42 @@ Andres Felipe Beltran
 
 # Resumen
 
-El presente proyecto desarrolla un prototipo funcional de Internet de las Cosas (IoT), **AquaMonitor v3.2**, orientado al monitoreo de condiciones asociadas con la disponibilidad y escasez de agua en puntos críticos de almacenamiento de la región de Sabana Centro, Cundinamarca, en el contexto del fenómeno de El Niño 2026.
+**AquaMonitor** es un ecosistema IoT de bajo costo para monitorear la disponibilidad y escasez de agua en puntos críticos de almacenamiento de la región de Sabana Centro, Cundinamarca, en el contexto del fenómeno de El Niño 2026. En el Challenge #3 el prototipo evoluciona a una arquitectura de tres capas:
 
-El sistema utiliza un microcontrolador ESP32 DevKit V1 como unidad central de procesamiento e integra cuatro sensores:
+**1. Dispositivo IoT (ESP32 DevKit V1, firmware v4.0).** Integra cuatro sensores: HC-SR04 (nivel, con compensación de la velocidad del sonido por temperatura), DHT22 (temperatura y humedad), GUVA-S12SD (radiación UV) y BMP180 (presión). Una lógica de fusión basada en reglas combina nivel, tasa de cambio, un índice de evaporación potencial y la tendencia de la presión para clasificar cinco estados: **OK**, **DESBORDE**, **FUGA**, **SEQUÍA** y **ERROR_SENSOR**, con histéresis. Medición y transmisión corren en **tareas FreeRTOS independientes** del hilo principal. Las alertas *in situ* (OLED y buzzer) y un tablero web local en la WLAN funcionan aunque falle la red o la nube.
 
-- **HC-SR04:** distancia hasta la superficie del agua (nivel), con compensación de la velocidad del sonido por temperatura.
-- **DHT22:** temperatura y humedad relativa.
-- **GUVA-S12SD:** radiación ultravioleta (señal analógica convertida a índice UV).
-- **BMP180:** presión atmosférica absoluta, conectado por I2C y compartiendo el bus con la pantalla OLED.
+**2. Gateway IoT (Raspberry Pi).** Un broker **Mosquitto** recibe por **MQTT** la telemetría y los eventos del ESP32. Un servicio en Python los guarda en una base de datos local **SQLite** antes de enviarlos, los valida y promedia, ejecuta el **módulo de IA** y los publica en la nube. Si se cae Internet, los datos se reenvían después con su hora original.
 
-La medición se ejecuta en una tarea FreeRTOS independiente del hilo principal. El nivel se filtra mediante mediana y promedio móvil exponencial (EMA) y se calcula su tendencia y su tasa de cambio. Una **lógica de fusión basada en reglas** combina nivel, tasa de cambio, un índice de evaporación potencial (temperatura + humedad + UV) y la tendencia de la presión atmosférica para clasificar el sistema en cinco estados: **OK**, **DESBORDE** (nivel ≥ 95 %, con histéresis), **FUGA** (caída de nivel mayor que la explicada por la evaporación esperada), **SEQUÍA** (nivel bajo, o nivel en zona de riesgo con evaporación alta; el umbral de evaporación se vuelve más estricto si la presión cae ≥ 2 hPa en 3 h) y **ERROR_SENSOR** (el sensor de nivel deja de entregar eco válido).
+**3. Nube (Ubidots).** Un tablero global accesible desde cualquier parte de Colombia, solo para usuarios autorizados, muestra el valor actual, el histórico y las alertas; envía **notificaciones** y permite **desactivar la alarma física** a distancia.
 
-Además, el firmware detecta de forma individual la desconexión o falla de cada componente (DHT22, BMP180, GUVA-S12SD, ultrasónico, OLED y WiFi), lo notifica en la OLED, en el tablero web y en el registro de eventos, emite un aviso sonoro y reinicializa automáticamente el componente cuando vuelve.
-
-Las alertas *in situ* (OLED y buzzer) no dependen de la red. Sobre la WLAN de la zona, el ESP32 aloja un **tablero de control web embebido** con valor actual, histórico reciente (60 muestras, una por minuto), registro de eventos, avisos de falla y botón para silenciar la alarma física. El acceso está restringido a dispositivos dentro de la subred de la WLAN y con usuario y contraseña. No se usa MQTT, nube ni servidores externos.
+El **módulo de IA** pronostica cuántas horas faltan para llegar al nivel crítico (regresión sobre el histórico), detecta descensos anómalos (puntaje z robusto) y genera una **recomendación** para la autoridad con IA generativa (Gemini), con respaldo por reglas.
 
 ## Abstract
 
-This project presents **AquaMonitor v3.2**, a low-cost IoT prototype for monitoring water availability and scarcity at critical storage points in the Sabana Centro region (Cundinamarca, Colombia) during the 2026 El Niño event.
+**AquaMonitor** is a low-cost IoT ecosystem for monitoring water availability and scarcity at critical storage points in the Sabana Centro region (Cundinamarca, Colombia) during the 2026 El Niño event. In Challenge #3 the prototype becomes a three-layer architecture.
 
-An ESP32 DevKit V1 integrates an HC-SR04 ultrasonic sensor (water level, with temperature-compensated speed of sound), a DHT22 (temperature and relative humidity), a GUVA-S12SD (UV index) and a BMP180 (barometric pressure) sharing the I2C bus with an SH1106 OLED display. Sensing runs in a dedicated FreeRTOS task, separate from the main loop, with shared data protected by mutexes.
+An **ESP32 node (firmware v4.0)** measures water level, temperature, humidity, UV index and barometric pressure, and classifies five states (OK, OVERFLOW, LEAK, DROUGHT, SENSOR_ERROR) through rule-based sensor fusion. Sensing and transmission run in dedicated FreeRTOS tasks, and on-site alerts and the local dashboard keep working without the network.
 
-A rule-based fusion logic combines filtered water level (median + EMA), rate of change, a potential-evaporation index (temperature, humidity and UV) and the 3-hour pressure trend to classify five states: OK, OVERFLOW, LEAK, DROUGHT and SENSOR_ERROR, with hysteresis to avoid alarm chattering. The firmware also detects disconnection of each individual component and recovers automatically when it is reconnected.
+A **Raspberry Pi gateway** runs a Mosquitto broker, stores every MQTT message in a local SQLite database before forwarding it, aggregates and validates the data, runs the AI module and publishes to **Ubidots** over MQTT/TLS, with store-and-forward when the Internet connection is lost.
 
-On-site alerts (OLED and buzzer) work without any network. An embedded web dashboard, served by the ESP32 over the local WLAN and restricted to authenticated devices within the authorized subnet, shows current values, recent history, an event log and lets authorities silence the physical alarm. No MQTT or cloud services are used.
+The **cloud dashboard**, restricted to authorized users, provides current values, history, notifications and remote silencing of the physical alarm. The **AI module** forecasts the time to critical level (least-squares regression), detects abnormal drops (robust z-score) and generates operational recommendations with a generative AI API (Gemini), with a rule-based fallback.
 
 ## Entregables
 
-- [Repositorio del código](https://github.com/diegogopa/Challenge-IOT)
+- [Repositorio del código](https://github.com/diegogopa/Challenge-IOT): `firmware/` (ESP32 v4.0), `gateway/` (Raspberry Pi), `docs/` (guía de Ubidots)
 - [Wiki del proyecto](https://github.com/diegogopa/Challenge-IOT/wiki)
-- **Video demostrativo:** `[PEGAR ENLACE AL VIDEO]`
+- **Video de validación (Challenge #3):** `[PEGAR ENLACE AL VIDEO]`
+- Video del Challenge #2: `[ENLACE]`
 
 ## Estructura de la documentación
 
 | Bloque | Secciones |
 |---|---|
 | Contexto y planteamiento | 1 – 3 |
-| Solución propuesta (diseño) | 4 – 9, 13, 17 |
-| Validación experimental | 10 – 12 |
-| Cierre | 14, 19 |
+| Dispositivo IoT (diseño e implementación) | 4 – 9, 17 |
+| Ecosistema IoT del Challenge #3 | 20 – 23 |
+| Validación experimental | 10, 11, 24, 12 |
+| Negocio y cierre | 13, 14, 19, 25 |
 | Material complementario | 15, 16, 18 |
 
 ## Navegación
@@ -69,7 +66,7 @@ On-site alerts (OLED and buzzer) work without any network. An embedded web dashb
 8. [Lógica de fusión](08.-Logica-de-fusion)
 9. [Implementación](09.-Implementacion)
 10. [Configuración experimental](10.-Configuracion-experimental)
-11. [Pruebas y resultados](11.-Pruebas-y-resultados)
+11. [Pruebas y resultados (dispositivo)](11.-Pruebas-y-resultados)
 12. [Autoevaluación](12.-Autoevaluacion)
 13. [Modelo de negocio](13.-Modelo-de-negocio)
 14. [Conclusiones y trabajo futuro](14.-Conclusiones-y-trabajo-futuro)
@@ -78,3 +75,9 @@ On-site alerts (OLED and buzzer) work without any network. An embedded web dashb
 17. [Carcasa y montaje físico](17.-Carcasa-y-montaje-físico)
 18. [Checklist de entrega](18.-Checklist-de-entrega)
 19. [Mejoras respecto al Challenge #1](19.-Mejoras-respecto-al-Challenge-%231)
+20. [Gateway IoT y base de datos](20.-Gateway-IoT-y-base-de-datos)
+21. [Comunicación MQTT](21.-Comunicacion-MQTT)
+22. [Plataforma en la nube](22.-Plataforma-en-la-nube)
+23. [Módulo de inteligencia artificial](23.-Modulo-de-inteligencia-artificial)
+24. [Pruebas del ecosistema IoT](24.-Pruebas-del-ecosistema-IoT)
+25. [Mejoras respecto al Challenge #2](25.-Mejoras-respecto-al-Challenge-2)
