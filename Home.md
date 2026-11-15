@@ -20,11 +20,11 @@ Andres Felipe Beltran
 
 **1. Dispositivo IoT (ESP32 DevKit V1, firmware v4.0).** Integra cuatro sensores: HC-SR04 (nivel, con compensación de la velocidad del sonido por temperatura), DHT22 (temperatura y humedad), GUVA-S12SD (radiación UV) y BMP180 (presión). Una lógica de fusión basada en reglas combina nivel, tasa de cambio, un índice de evaporación potencial y la tendencia de la presión para clasificar cinco estados: **OK**, **DESBORDE**, **FUGA**, **SEQUÍA** y **ERROR_SENSOR**, con histéresis. Medición y transmisión corren en **tareas FreeRTOS independientes** del hilo principal. Las alertas *in situ* (OLED y buzzer) y un tablero web local en la WLAN funcionan aunque falle la red o la nube.
 
-**2. Gateway IoT (Raspberry Pi).** Un broker **Mosquitto** recibe por **MQTT** la telemetría y los eventos del ESP32. Un servicio en Python los guarda en una base de datos local **SQLite** antes de enviarlos, los valida y promedia, ejecuta el **módulo de IA** y los publica en la nube. Si se cae Internet, los datos se reenvían después con su hora original.
+**2. Gateway IoT (Raspberry Pi 5).** Un broker **Mosquitto** recibe por **MQTT** la telemetría y los eventos del ESP32. Un servicio en Python los guarda en una base de datos local **SQLite** antes de enviarlos, los valida y promedia, ejecuta el **módulo de IA** y los publica en la nube. Si se cae Internet, los datos se reenvían después con su hora original.
 
 **3. Nube (Ubidots).** Un tablero global accesible desde cualquier parte de Colombia, solo para usuarios autorizados, muestra el valor actual, el histórico y las alertas; envía **notificaciones** y permite **desactivar la alarma física** a distancia.
 
-El **módulo de IA** pronostica cuántas horas faltan para llegar al nivel crítico (regresión sobre el histórico), detecta descensos anómalos (puntaje z robusto) y genera una **recomendación** para la autoridad con IA generativa (Gemini), con respaldo por reglas.
+El **módulo de IA** pronostica cuántas horas faltan para llegar al nivel crítico (recta robusta de Theil–Sen sobre el histórico), detecta descensos anómalos (puntaje z robusto) y genera una **recomendación** para la autoridad con IA generativa (Gemini), con respaldo por reglas.
 
 ## Abstract
 
@@ -32,9 +32,9 @@ El **módulo de IA** pronostica cuántas horas faltan para llegar al nivel crít
 
 An **ESP32 node (firmware v4.0)** measures water level, temperature, humidity, UV index and barometric pressure, and classifies five states (OK, OVERFLOW, LEAK, DROUGHT, SENSOR_ERROR) through rule-based sensor fusion. Sensing and transmission run in dedicated FreeRTOS tasks, and on-site alerts and the local dashboard keep working without the network.
 
-A **Raspberry Pi gateway** runs a Mosquitto broker, stores every MQTT message in a local SQLite database before forwarding it, aggregates and validates the data, runs the AI module and publishes to **Ubidots** over MQTT/TLS, with store-and-forward when the Internet connection is lost.
+A **Raspberry Pi 5 gateway** runs a Mosquitto broker, stores every MQTT message in a local SQLite database before forwarding it, aggregates and validates the data, runs the AI module and publishes to **Ubidots** over MQTT/TLS, with store-and-forward when the Internet connection is lost.
 
-The **cloud dashboard**, restricted to authorized users, provides current values, history, notifications and remote silencing of the physical alarm. The **AI module** forecasts the time to critical level (least-squares regression), detects abnormal drops (robust z-score) and generates operational recommendations with a generative AI API (Gemini), with a rule-based fallback.
+The **cloud dashboard**, restricted to authorized users, provides current values, history, notifications and remote silencing of the physical alarm. The **AI module** forecasts the time to critical level (robust Theil–Sen regression), detects abnormal drops (robust z-score) and generates operational recommendations with a generative AI API (Gemini), with a rule-based fallback.
 
 ## Entregables
 
