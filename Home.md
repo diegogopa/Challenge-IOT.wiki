@@ -40,8 +40,8 @@ The **cloud dashboard**, restricted to authorized users, provides current values
 
 - [Repositorio del código](https://github.com/diegogopa/Challenge-IOT): `firmware/` (ESP32 v4.0), `gateway/` (Raspberry Pi), `docs/` (guía de Ubidots)
 - [Wiki del proyecto](https://github.com/diegogopa/Challenge-IOT/wiki)
-- **Video de validación (Challenge #3):** `[PEGAR ENLACE AL VIDEO]`
-- Video del Challenge #2: `[ENLACE]`
+- **Video de validación (Challenge #3):
+- Video del Challenge #2:
 
 ## Estructura de la documentación
 
